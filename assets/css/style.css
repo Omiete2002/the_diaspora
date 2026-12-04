@@ -801,3 +801,16 @@ body.loaded .hero-slides img,.pl-force .hero-slides img{animation-play-state:run
 .week-strip a.is-today{border-color:transparent}
 .week-strip a.is-today.active{border-color:var(--brown)}
 @media (max-width:860px){.night.is-today .night-media{outline-offset:4px}}
+
+/* ---- Food menu: dish cards ---- */
+.mc-head{text-align:center}
+.mc-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:3rem 2.4rem}
+.mc{flex:0 1 calc((100% - 4.8rem)/3);min-width:0}
+.cards-2 .mc{flex:0 1 calc((100% - 2.4rem)/2);max-width:480px}
+.mc figure{margin:0 0 1.1rem;overflow:hidden;border-radius:2px;outline:1px solid var(--taupe);outline-offset:6px}
+.mc img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;filter:saturate(.9) contrast(1.02);transition:transform .9s ease}
+.mc:hover img{transform:scale(1.04)}
+.mc .m-row{margin-top:1.4rem}
+.mc p{margin:.35rem 0 0;font-family:var(--f-accent);font-style:italic;font-size:1.05rem;line-height:1.45;color:var(--mocha)}
+@media (max-width:900px){.mc,.cards-2 .mc{flex-basis:calc((100% - 2.4rem)/2)}}
+@media (max-width:600px){.mc,.cards-2 .mc{flex-basis:100%;max-width:none}.mc-grid{gap:2.6rem}}
