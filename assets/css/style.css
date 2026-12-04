@@ -829,3 +829,6 @@ body.loaded .hero-slides img,.pl-force .hero-slides img{animation-play-state:run
 .lb .lb-prev,.lb .lb-next{top:46%}
 .lb .lb-prev{left:14px}.lb .lb-next{right:14px}
 @media (max-width:600px){.lb .lb-prev,.lb .lb-next{top:auto;bottom:18px}.lb .lb-prev{left:22px}.lb .lb-next{right:22px}.lb img{max-height:62vh}}
+.mc-ph{display:grid;place-items:center;background:#EBDDCD;cursor:default}
+.mc-ph img{width:62%;height:auto;object-fit:contain;opacity:.5;filter:none}
+.mc-ph:hover img{transform:none}

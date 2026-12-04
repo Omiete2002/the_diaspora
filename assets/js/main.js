@@ -189,7 +189,7 @@
 
 /* Food menu: tap a photo to view it larger */
 (function(){
-  var thumbs=[].slice.call(document.querySelectorAll('.mc-thumb'));
+  var thumbs=[].slice.call(document.querySelectorAll('button.mc-thumb'));
   if(!thumbs.length) return;
   var lb=document.createElement('div');
   lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Dish photo');
