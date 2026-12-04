@@ -186,3 +186,32 @@
     }
   }
 })();
+
+/* Food menu: tap a photo to view it larger */
+(function(){
+  var thumbs=[].slice.call(document.querySelectorAll('.mc-thumb'));
+  if(!thumbs.length) return;
+  var lb=document.createElement('div');
+  lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Dish photo');
+  lb.innerHTML='<button class="lb-x" aria-label="Close">&times;</button><button class="lb-prev" aria-label="Previous dish">&#8249;</button><button class="lb-next" aria-label="Next dish">&#8250;</button><img alt=""><figcaption><span class="lb-name"></span><span class="lb-price"></span><p class="lb-desc"></p></figcaption>';
+  document.body.appendChild(lb);
+  var img=lb.querySelector('img'),nm=lb.querySelector('.lb-name'),pr=lb.querySelector('.lb-price'),ds=lb.querySelector('.lb-desc'),cur=0,last=null;
+  function show(i){
+    cur=(i+thumbs.length)%thumbs.length;var t=thumbs[cur].dataset;
+    img.src=t.zoom;img.alt=t.name;nm.textContent=t.name;pr.textContent=t.price||'';pr.style.display=t.price?'block':'none';ds.textContent=t.desc;
+  }
+  function open(i){last=document.activeElement;show(i);lb.classList.add('open');document.body.style.overflow='hidden';requestAnimationFrame(function(){lb.classList.add('show')});lb.querySelector('.lb-x').focus();}
+  function close(){lb.classList.remove('show');setTimeout(function(){lb.classList.remove('open')},220);document.body.style.overflow='';if(last)last.focus();}
+  thumbs.forEach(function(b,i){b.addEventListener('click',function(){open(i)})});
+  lb.querySelector('.lb-x').onclick=close;
+  lb.querySelector('.lb-prev').onclick=function(e){e.stopPropagation();show(cur-1)};
+  lb.querySelector('.lb-next').onclick=function(e){e.stopPropagation();show(cur+1)};
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1);
+  });
+  var sx=null;
+  lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)show(cur+(d<0?1:-1));sx=null});
+})();
