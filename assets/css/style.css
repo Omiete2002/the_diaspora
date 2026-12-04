@@ -814,3 +814,7 @@ body.loaded .hero-slides img,.pl-force .hero-slides img{animation-play-state:run
 .mc p{margin:.35rem 0 0;font-family:var(--f-accent);font-style:italic;font-size:1.05rem;line-height:1.45;color:var(--mocha)}
 @media (max-width:900px){.mc,.cards-2 .mc{flex-basis:calc((100% - 2.4rem)/2)}}
 @media (max-width:600px){.mc,.cards-2 .mc{flex-basis:100%;max-width:none}.mc-grid{gap:2.6rem}}
+
+.menu-cards .mc img{aspect-ratio:1/1}
+.cards-2 .mc{max-width:400px}
+.cards-2 .mc img{aspect-ratio:5/4}
